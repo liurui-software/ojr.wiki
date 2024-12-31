@@ -55,8 +55,8 @@ instances:
   - queueManager: SATURN
     isLocal: false
     #user: liurui
-#password: xxxxxxxx
-host: 192.168.1.1
+    #password: xxxxxxxx
+    host: 192.168.1.1
     port: 1414
     queuesMonitored: Q*
     #customEventQueues:
