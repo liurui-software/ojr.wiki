@@ -1,6 +1,6 @@
 ## Overview
 
-IBM MQ is the long-established messaging middleware supported by IBM, and OpenTelemetry is the open standard for system and application observability, the OpenMetrics protocol used by Prometheus is a one of the major backends for OpenTelemetry metrics, and which has been a de facto standard for metrics since before OpenTelemetry. Using OpenTelemetry and the Prometheus protocol simply and efficiently enhances the observability of IBM MQ middleware because IBM MQ provides a rich API to support querying of metrics.
+[IBM MQ](https://www.ibm.com/products/mq) is the long-established messaging middleware supported by [IBM](https://www.ibm.com/), and [OpenTelemetry](https://opentelemetry.io/) is the open standard for system and application observability, the [OpenMetrics](https://openmetrics.io/) protocol used by [Prometheus](https://prometheus.io/) is a one of the major backends for OpenTelemetry metrics, and which has been a de facto standard for metrics since before OpenTelemetry. Using OpenTelemetry and the Prometheus protocol simply and efficiently enhances the observability of IBM MQ middleware because IBM MQ provides a rich API to support querying of metrics.
 
 This document uses a simple and effective tool called [OJR](https://github.com/liurui-software/ojr) (OpenTelemetry Receives by Java), which is a simple encapsulation of OpenTelemetry's Java SDK, but does greatly simplify the logic of implementing OpenTelemetry and provides end users with a number of directly usable agents. OJR provides a variety of OpenTelemetry signals (Traces, Metrics, Logs) support, but the main implementation of the Agent are basically Metrics-related. OJR provides a convenient way to use Prometheus to output OpenTelemetry Metrics (without having to convert them through the OpenTelemetry Collector). 
 
@@ -24,7 +24,7 @@ Refer to the IBM MQ documentation for details on setting up security.
 ## Installation and Configuration
 
 The following briefly describes the steps to make IBM MQ support Prometheus or OpenTelemetry via OJR.
-Then you have to download the IBM MQ Agent for OJR. e.g. Use the following command to download the IBM MQ Agent provided with OJR release v0.6.1:
+Then you have to download the IBM MQ Agent for OJR. e.g. Use the following command to download the IBM MQ Agent provided with [OJR release v0.6.1](https://github.com/liurui-software/ojr/releases/tag/v0.6.1):
 
 ```script
 wget https://github.com/liurui-software/ojr/releases/download/v0.6.1/ojr-ibmmq-0.1.2.tar
@@ -204,7 +204,7 @@ instances:
     prometheus.port: 16543
 ```
 
-There are many backend applications that can accept OpenTelemetry data, one of the more commonly used is OpenTelemetry Collector. there are many distributions of OpenTelemetry Collector, I am using [opentelemetry-collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/) here. use the OpenTelemetry Collector receives metrics from IBM MQ, which can be processed and sent to the next level of the OpenTelemetry Collector backend. I have an example here of sending to the ClickHouse database using the following configuration:
+There are many backend applications that can accept OpenTelemetry data, one of the more commonly used is OpenTelemetry Collector. there are many distributions of OpenTelemetry Collector, I am using [opentelemetry-collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/) here. use the OpenTelemetry Collector receives metrics from IBM MQ, which can be processed and sent to the next level of the OpenTelemetry Collector backend. I have an example here of sending to the [ClickHouse database](https://clickhouse.com/) using the following configuration:
 
 ```script
 receivers:
@@ -310,4 +310,4 @@ Query id: 9dd51d48-ed9e-497b-9609-a00368ba3830
 
 ## Postscript
 
-Through the introduction of this article can be seen, the use of OJR IBM MQ Agent to enhance the observability of IBM MQ is a relatively easy thing. OJR IBM MQ Agent is still in the process of improvement, if you find a variety of problems or need to improve the place, you can open a Ticket to the author.
+Through the introduction of this article can be seen, the use of OJR IBM MQ Agent to enhance the observability of IBM MQ is a relatively easy thing. OJR IBM MQ Agent is still in the process of improvement, if you find a variety of problems or need to improve the place, you can open a Ticket to the author. The related code is at: "[https://github.com/liurui-software/ojr/tree/main/ojr-ibmmq](https://github.com/liurui-software/ojr/tree/main/ojr-ibmmq)".
