@@ -157,7 +157,8 @@ scrape_configs:
 
 This way, we can use the Grafana Dashboard to browse IBM MQ metrics. Here is a snippet of the dashboard:
 
-- [Grafana dashboard](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/grafana-dashboard-20241231.jpg?raw=true)
+![Grafana dashboard for IBM MQ -1](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/grafana-dashboard-20241231.jpg?raw=true)
+![Grafana dashboard for IBM MQ -2](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/grafana-dashboard-20241231-channel.jpg?raw=true)
 
 The Grafana Dashboard can be configured by referring to the following example:
 
