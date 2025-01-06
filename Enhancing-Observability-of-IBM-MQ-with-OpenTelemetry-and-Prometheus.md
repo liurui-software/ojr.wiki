@@ -6,18 +6,23 @@ This document uses a simple and effective tool called [OJR](https://github.com/l
 
 If you want to use the IBM MQ Agent provided by OJR, you need to install Java 8 or later. OJR Agent is equivalent to an OpenTelemetry Receiver plus an OTLP exporter, which can get the data and send it to a big number of back-end systems and applications that support the OpenTelemetry protocol (for example, OpenTelemetry Collector). Currently OJR IBM MQ Agent only supports metrics.
 
-IBM MQ Java applications have two ways of connecting IBM MQ Managers. One is for OJR IBM MQ Agent located in the same host of IBM MQ queue managers (local mode). The other is for OJR IBM MQ Agent located in different host of IBM MQ queue managers (non-local mode). There is an "`isLocal`" parameter which can decide to use local mode (`isLocal: true`) or non-local mode (`isLocal: false`). 
+There are two ways of connecting IBM MQ Managers: One is for OJR IBM MQ Agent located in the same host of IBM MQ queue managers (local mode). The other is for OJR IBM MQ Agent located in different host of IBM MQ queue managers (non-local mode). There is an "`isLocal`" parameter which can decide to use local mode (`isLocal: true`) or non-local mode (`isLocal: false`). 
 
 - The local mode requires related shared libraries (e.g. libmqjbnd.so) to be found. User need to set `LD_LIBRARY_PATH` environment variable. For example:
 
-```script
-export LD_LIBRARY_PATH=/opt/mqm/java/lib64
-```
+  ```script
+  export LD_LIBRARY_PATH=/opt/mqm/java/lib64
+  ```
 
-- The non-local mode requires proper IBM MQ listener, server connection channel, and security requirements just like remote IBM MQ client. Refer to the IBM MQ documentation for more details.
+- The non-local mode requires proper IBM MQ listener, server connection channel, and security requirements just like remote IBM MQ client. 
 
+Refer to the IBM MQ documentation for more details of IBM MQ configurations. ​For OJR IBM MQ Agent related configuration, please refer to [OJR IBM MQ Agent document](https://github.com/liurui-software/ojr/blob/main/ojr-ibmmq/README.md#references-of-configuration-parameters)。
+​
 
 ## Installation and Configuration
+
+Here is the overall architecture of the demo environment:
+![Demo of OJR IBM MQ Agent](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/ibmmq-demo-arch.jpg?raw=true)
 
 The following briefly describes the steps to make IBM MQ support Prometheus or OpenTelemetry via OJR.
 Then you have to download the IBM MQ Agent for OJR. e.g. Use the following command to download the IBM MQ Agent provided with [OJR release v0.6.1](https://github.com/liurui-software/ojr/releases/tag/v0.6.1):
