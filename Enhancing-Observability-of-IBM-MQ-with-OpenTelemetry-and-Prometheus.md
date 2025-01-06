@@ -6,19 +6,15 @@ This document uses a simple and effective tool called [OJR](https://github.com/l
 
 If you want to use the IBM MQ Agent provided by OJR, you need to install Java 8 or later. OJR Agent is equivalent to an OpenTelemetry Receiver plus an OTLP exporter, which can get the data and send it to a big number of back-end systems and applications that support the OpenTelemetry protocol (for example, OpenTelemetry Collector). Currently OJR IBM MQ Agent only supports metrics.
 
-IBM MQ Java applications have two ways of connecting IBM MQ Managers, one called the Java Binding mode and one called the Java Client mode.
+IBM MQ Java applications have two ways of connecting IBM MQ Managers. One is for OJR IBM MQ Agent located in the same host of IBM MQ queue managers (local mode). The other is for OJR IBM MQ Agent located in different host of IBM MQ queue managers (non-local mode). There is an "`isLocal`" parameter which can decide to use local mode (`isLocal: true`) or non-local mode (`isLocal: false`). 
 
-- The MQ Java Binding approach (also known as local binding approach) uses JNI (Java Native Interface) similar to the MQ Server application. The fastest way to connect to MQSeries Java Client Server is the MQ Java Binding approach, which requires the MQ Java application and MQ Server to be on the same machine. Using the MQ Java Binding approach avoids the overhead of establishing a network connection, so it should be used when connectivity is critical to performance.
-
-- The MQ Java Client method connects through a server connection channel defined on the Server side, and the Server side needs to start a listening program. The MQ Java Client method is used to connect when the Java client program and the server are not on the same machine, and there is no need to install the MQ Client or the Server.
-
-If you use the MQ Java Binding method, you need to configure the following environment variables to specify the location of the JNI shared libraries (e.g. libmqjbnd.so), for example:
+- The local mode requires related shared libraries (e.g. libmqjbnd.so) to be found. User need to set `LD_LIBRARY_PATH` environment variable. For example:
 
 ```script
 export LD_LIBRARY_PATH=/opt/mqm/java/lib64
 ```
 
-Refer to the IBM MQ documentation for details on setting up security.
+- The non-local mode requires proper IBM MQ listener, server connection channel, and security requirements just like remote IBM MQ client. Refer to the IBM MQ documentation for more details.
 
 
 ## Installation and Configuration
@@ -311,3 +307,20 @@ Query id: 9dd51d48-ed9e-497b-9609-a00368ba3830
 ## Postscript
 
 Through the introduction of this article can be seen, the use of OJR IBM MQ Agent to enhance the observability of IBM MQ is a relatively easy thing. OJR IBM MQ Agent is still in the process of improvement, if you find a variety of problems or need to improve the place, you can open a Ticket to the author. The related code is at: "[https://github.com/liurui-software/ojr/tree/main/ojr-ibmmq](https://github.com/liurui-software/ojr/tree/main/ojr-ibmmq)".
+
+
+## Appendix
+
+IBM MQ Java applications have two ways of connecting IBM MQ Managers, one called the Java Binding mode and one called the Java Client mode.
+
+- The MQ Java Binding approach (also known as local binding approach) uses JNI (Java Native Interface) similar to the MQ Server application. The fastest way to connect to MQSeries Java Client Server is the MQ Java Binding approach, which requires the MQ Java application and MQ Server to be on the same machine. Using the MQ Java Binding approach avoids the overhead of establishing a network connection, so it should be used when connectivity is critical to performance.
+
+- The MQ Java Client method connects through a server connection channel defined on the Server side, and the Server side needs to start a listening program. The MQ Java Client method is used to connect when the Java client program and the server are not on the same machine, and there is no need to install the MQ Client or the Server.
+
+If you use the MQ Java Binding method, you need to configure the following environment variables to specify the location of the JNI shared libraries (e.g. libmqjbnd.so), for example:
+
+```script
+export LD_LIBRARY_PATH=/opt/mqm/java/lib64
+```
+
+Refer to the IBM MQ documentation for details on setting up security.
