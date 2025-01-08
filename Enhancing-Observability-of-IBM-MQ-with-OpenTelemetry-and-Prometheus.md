@@ -169,6 +169,61 @@ Here is a video showing the Grafana dashboard for IBM MQ：
 - [Grafana dashboard video](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/Ojr-Ibmmq-20241230.mp4?raw=true)
 
 
+### *[An easy way to see the Grafana dashboard for your IBM MQ]*
+
+If you do not want to install and configure your Prometheus and Grafana, while you want to see the Grafana dashboard for your IBM MQ immediately, there is an easy way for that! You still need to install and configure OJR IBM MQ Agent. The simplest way is to put OJR IBM MQ agent in the same host of IBM MQ so that there is no need to configure security parameter of IBM MQ. Then you can write a Prometheus configuration file to read the output from OJR IBM MQ agent. There is a sample Prometheus configuration file in config/prometheus.yml.
+
+```script
+# my global config
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: "prometheus"
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: 'ibmmq'
+    scrape_interval: 60s
+    static_configs:
+      - targets: ['192.168.108.128:16543']
+```
+
+Revise the endpoint ('192.168.108.128:16543') of the OJR IBM MQ Agent. Then you can run a Docker container to launch Prometheus and Grafana in several seconds. 
+
+- Verify if the full path of the Prometheus configuration file is correct.
+```script
+ls $PWD/config/prometheus.yml
+```
+- Run Container for Prometheus & Grafana with the predefined Prometheus configuration file (`$PWD/config/prometheus.yml`).
+```script
+docker run --name prom-graf-ibmmq -d -p 3300:3300 -v $PWD/config/prometheus.yml:/opt/svrs/prom/prometheus.yml quay.io/liurui/prom-graf-ibmmq:0.0.3 
+```
+
+And finally, you can visit Grafana dashboard using port 3300 (for example: http://localhost:3300). The default user id is "admin", password is "ojr-password".
+
+
 ## Supporting OpenTelemetry
 
 Below we look at the backend if OpenTelemetry is supported. There are many systems that support OpenTelemetry, Prometheus is only one of the backends and can only be used for metrics. if we modify the OJR IBM MQ configuration file config/config.yaml and change the value of the "otel.transport" key from "prometheus" to "prometheus+http", meaning that both Prometheus and "otlp/http" protocols are supported, then you can output OpenTelemetry data using the standard OTLP protocol as well as Prometheus protocol. The endpoint of "otlp/http" can be configured to use the local port 4318 by default, i.e. "http://localhost:4318". Please refer to OJR's online documentation for more information. Note that each MQ instance should be configured accordingly. Here is the entire configuration file:
