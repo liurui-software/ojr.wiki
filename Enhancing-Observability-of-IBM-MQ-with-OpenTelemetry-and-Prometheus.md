@@ -25,10 +25,10 @@ Here is the overall architecture of the demo environment:
 ![Demo of OJR IBM MQ Agent](https://github.com/liurui-software/doc-resources/blob/main/ojr-ibmmq/ibmmq-demo-arch.jpg?raw=true)
 
 The following briefly describes the steps to make IBM MQ support Prometheus or OpenTelemetry via OJR.
-Then you have to download the IBM MQ Agent for OJR. e.g. Use the following command to download the IBM MQ Agent provided with [OJR release v0.6.1](https://github.com/liurui-software/ojr/releases/tag/v0.6.1):
+Then you have to download the IBM MQ Agent for OJR. e.g. Use the following command to download the IBM MQ Agent provided with [OJR release v0.6.2](https://github.com/liurui-software/ojr/releases/tag/v0.6.2):
 
 ```script
-wget https://github.com/liurui-software/ojr/releases/download/v0.6.1/ojr-ibmmq-0.1.2.tar
+wget https://github.com/liurui-software/ojr/releases/download/v0.6.2/ojr-ibmmq-0.1.3.tar
 ```
 
 Expand the Agent using the following command:
